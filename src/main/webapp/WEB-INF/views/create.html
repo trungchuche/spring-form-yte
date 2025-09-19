@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tờ khai y tế</title>
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+    >
+</head>
+<body class="container my-4">
+<h2 class="text-center md-4">TỜ KHAI Y TẾ</h2>
+<form th:action="@{/formyte/save}" th:object="${formYTe}" method="post" class="row g-3">
+    <!--    ho ten-->
+    <div class="col-md-6">
+        <label class="form-label">Họ tên (IN HOA)</label>
+        <input type="text" class="form-control" th:field="*{hoTen}" required>
+    </div>
+    <!--    nam sinh-->
+    <div class="col-md-3">
+        <label class="form-label">Năm Sinh</label>
+        <select class="form-select" th:field="*{namSinh}">
+            <option th:each="ns : ${listNamSinh}" th:value="${ns}" th:text="${ns}"></option>
+        </select>
+    </div>
+    <!--    gioi tinh-->
+    <div class="col-md-3">
+        <label class="form-label">Giới tính</label>
+        <select class="form-select" th:field="*{gioiTinh}">
+            <option value="true">Nam</option>
+            <option value="false">Nữ</option>
+        </select>
+    </div>
+
+    <!--    quoc tich-->
+    <div class="col-md-4">
+        <label class="form-label">Quốc tịch</label>
+        <input type="text" class="form-control" th:field="*{quocTich}" required>
+    </div>
+    <!--    cccd-->
+    <div class="col-md-4">
+        <label class="form-label">Căn cước công dân</label>
+        <input type="text" class="form-control" th:field="*{cccd}" required>
+    </div>
+
+    <!--phuong tien-->
+    <div class="col-md-12">
+        <label class="form-label fw-bold">
+            Thông tin đi lại <span class="text-danger">(＊)</span>
+        </label>
+        <div class="d-flex flex-wrap gap-3">
+            <div class="form-check">
+                <input class="form-check-input" th:field="*{phuongTien}" type="radio" name="phuongTien" id="tauBay"
+                       value="Tàu bay">
+                <label class="form-check-label" for="tauBay">Tàu bay</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" th:field="*{phuongTien}" type="radio" name="phuongTien" id="tauThuyen"
+                       value="Tàu thuyền">
+                <label class="form-check-label" for="tauThuyen">Tàu thuyền</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" th:field="*{phuongTien}" type="radio" name="phuongTien" id="oto"
+                       value="Ô tô">
+                <label class="form-check-label" for="oto">Ô tô</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" th:field="*{phuongTien}" type="radio" name="phuongTien" id="khac"
+                       value="Khác">
+                <label class="form-check-label" for="khac">Khác (Ghi rõ)</label>
+            </div>
+        </div>
+    </div>
+
+    <!--    so hieu - so ghe-->
+    <div class="col-md-4">
+        <label class="form-label">Số hiệu phương tiện</label>
+        <input type="text" class="form-control" th:field="*{soHieuPhuongTien}" required>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Số ghế</label>
+        <input type="text" class="form-control" th:field="*{soGhe}" required>
+    </div>
+    <!--    thoi gian khoi hanh / ket thuc-->
+    <div class="col-12">
+        <label class="form-label">Ngày khởi hành</label>
+        <div class="row g-2">
+            <div class="col">
+                <select class="form-select" th:field="*{ngayKhoiHanh}">
+                    <option th:each="n : ${ngay}" th:value="${n}" th:text="${n}"></option>
+                </select>
+            </div>
+            <div class="col">
+                <select class="form-label" th:field="*{thangKhoiHanh}">
+                    <option th:each="t : ${thang}" th:value="${t}" th:text="${t}"></option>
+                </select>
+            </div>
+            <div class="col">
+                <select class="form-label" th:field="*{namKhoiHanh}">
+                    <option th:each="nam : ${listNamSinh}" th:value="${nam}" th:text="${nam}"></option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Ngày kết thúc</label>
+        <div class="row g-2">
+            <div class="col">
+                <select class="form-select" th:field="*{ngayKetThuc}">
+                    <option th:each="n : ${ngay}" th:value="${n}" th:text="${n}"></option>
+                </select>
+            </div>
+            <div class="col">
+                <select class="form-label" th:field="*{thangKetThuc}">
+                    <option th:each="t : ${thang}" th:value="${t}" th:text="${t}"></option>
+                </select>
+            </div>
+            <div class="col">
+                <select class="form-label" th:field="*{namKetThuc}">
+                    <option th:each="nam : ${listNamSinh}" th:value="${nam}" th:text="${nam}"></option>
+                </select>
+            </div>
+<!--            lich su di chuyen-->
+            <div class="col-12">
+                <label class="form-label">Trong 14 ngày qua, đã đến tỉnh/thành nào?</label>
+                <textarea class="form-control" th:field="*{lichSuDiChuyen}"></textarea>
+            </div>
+
+            <!--           dia chi lien lac-->
+            <div class="col-md-4">
+                <label class="form-label">Tỉnh/Thành</label>
+                <input type="text" class="form-control" th:field="*{tinhThanh}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Quận/Huyện</label>
+                <input type="text" class="form-control" th:field="*{quanHuyen}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Phường/Xã</label>
+                <input type="text" class="form-control" th:field="*{phuongXa}" required>
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Địa chỉ nơi ở</label>
+                <input type="text" class="form-control" th:field="*{diaChi}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Số điện thoại</label>
+                <input type="text" class="form-control" th:field="*{dienThoai}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" th:field="*{email}" required>
+            </div>
+
+<!--            trieu chung-->
+            <div class="rol-12">
+                <label class="form-label">Trong 14 ngày qua, có triệu chứng: </label>
+                <table class="table table-bordered align-middle text-center">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Triệu chứng</th>
+                        <th>Có</th>
+                        <th>Không</th>
+                        <th>Triệu chứng</th>
+                        <th>Có</th>
+                        <th>Không</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Sốt <span class="text-danger">(*)</span></td>
+                        <td><input type="radio" th:field="*{trieuChung.sot}" name="sot" value="true"></td>
+                        <td><input type="radio" th:field="*{trieuChung.sot}" name="sot" value="false"></td>
+
+                        <td>Nôn/Buồn nôn <span class="text-danger">(*)</span></td>
+                        <td><input type="radio" th:field="*{trieuChung.non}" name="non" value="true"></td>
+                        <td><input type="radio" th:field="*{trieuChung.non}" name="non" value="false"></td>
+                    </tr>
+                    <tr>
+                        <td>Ho <span class="text-danger"(*)></span></td>
+                        <td><input type="radio" th:field="*{trieuChung.ho}" name="ho" value="true"></td>
+                        <td><input type="radio" th:field="*{trieuChung.ho}" name="ho" value="false"></td>
+                    </tr>
+                    <tr>
+                        <td>Khó thở <span class="text-danger">(*)</span></td>
+                        <td><input type="radio" th:field="*{trieuChung.khoTho}" name="khoTho" value="true"></td>
+                        <td><input type="radio" th:field="*{trieuChung.khoTho}" name="khoTho" value="false"></td>
+
+                        <td>Xuất huyết ngoài da <span class="text-danger">(*)</span></td>
+                        <td><input type="radio" th:field="*{trieuChung.xuatHuyetNgoaiDa}" name="xuatHuyet" value="true"></td>
+                        <td><input type="radio" th:field="*{trieuChung.xuatHuyetNgoaiDa}" name="xuatHuyet" value="false"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Đau họng <span class="text-danger"(*)></span></td>
+                        <td><input type="radio" th:field="*{trieuChung.dauHong}" name="dauHong" value="true"></td>
+                        <td><input type="radio" th:field="*{trieuChung.dauHong}" name="dauHong" value="false"></td>
+
+                        <td>Nổi ban ngoài da <span class="text-danger"(*)></span></td>
+                        <td><input type="radio" th:field="*{trieuChung.noiBanNgoaiDa}" name="noiBan" value="true"></td>
+                        <td><input type="radio" th:field="*{trieuChung.noiBanNgoaiDa}" name="noiBan" value="false"></td>
+                    </tr>
+
+<!--                    lich su tiep xuc-->
+                    <div class="col-12">
+                        <label class="form-label">Lịch sử phơi nhiễm:</label>
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-light text-center">
+                            <tr>
+                                <th>Yếu tố tiếp xúc</th>
+                                <th>Có</th>
+                                <th>Không</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>
+                                    Đến trang trại chăn nuôi / chợ buôn bán động vật sống /
+                                    cơ sở giết mổ động vật / tiếp xúc động vật
+                                    <span class="text-danger">(＊)</span>
+                                </td>
+                                <td class="text-center"><input type="radio" th:field="*{lichSuTiepXuc.tiepXucVoiDongVat}" name="dongvat" value="true"></td>
+                                <td class="text-center"><input type="radio" th:field="*{lichSuTiepXuc.tiepXucVoiDongVat}" name="dongvat" value="false"></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Tiếp xúc gần (&lt;2m) với người mắc bệnh viêm đường hô hấp do nCoV
+                                    <span class="text-danger">(＊)</span>
+                                </td>
+                                <td class="text-center"><input type="radio" th:field="*{lichSuTiepXuc.tiepXucVoiNguoiBenh}" name="tiepxuc" value="true"></td>
+                                <td class="text-center"><input type="radio" th:field="*{lichSuTiepXuc.tiepXucVoiNguoiBenh}" name="tiepxuc" value="false"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="col-12 text-center">
+                        <button type="submit" class="btn btn-success px-4">GỬI TỜ KHAI</button>
+                    </div>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết tờ khai y tế</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container my-4">
+    <h2 class="text-center">CHI TIẾT TỜ KHAI Y TẾ</h2>
+    <div class="card">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Họ tên</dt>
+                <dd class="col-sm-9" th:text="${formYTe.hoTen}"></dd>
+                <dt class="col-sm-3">Năm sinh</dt>
+                <dd class="col-sm-9" th:text="${formYTe.namSinh}"></dd>
+                <dt class="col-sm-3">Giới tính</dt>
+                <dd class="col-sm-9" th:text="${formYTe.gioiTinh} ? 'Nam' : 'Nữ'"></dd>
+                <dt class="col-sm-3">Quốc tịch</dt>
+                <dd class="col-sm-9" th:text="${formYTe.quocTich}"></dd>
+                <dt class="col-sm-3">CCCD</dt>
+                <dd class="col-sm-9" th:text="${formYTe.cccd}"></dd>
+                <dt class="col-sm-3">Phương tiện</dt>
+                <dd class="col-sm-9" th:text="${formYTe.phuongTien}"></dd>
+                <dt class="col-sm-3">Số hiệu phương tiện</dt>
+                <dd class="col-sm-9" th:text="${formYTe.soHieuPhuongTien}"></dd>
+                <dt class="col-sm-3">Số ghế</dt>
+                <dd class="col-sm-9" th:text="${formYTe.soGhe}"></dd>
+                <dt class="col-sm-3">Ngày khởi hành</dt>
+                <dd class="col-sm-9" th:text="${formYTe.ngayKhoiHanh + '/' + formYTe.thangKhoiHanh + '/' + formYTe.namKhoiHanh}"></dd>
+                <dt class="col-sm-3">Ngày kết thúc</dt>
+                <dd class="col-sm-9" th:text="${formYTe.ngayKetThuc + '/' + formYTe.thangKetThuc + '/' + formYTe.namKetThuc}"></dd>
+                <dt class="col-sm-3">Lịch sử di chuyển</dt>
+                <dd class="col-sm-9" th:text="${formYTe.lichSuDiChuyen}"></dd>
+                <dt class="col-sm-3">Tỉnh/Thành</dt>
+                <dd class="col-sm-9" th:text="${formYTe.tinhThanh}"></dd>
+                <dt class="col-sm-3">Quận/Huyện</dt>
+                <dd class="col-sm-9" th:text="${formYTe.quanHuyen}"></dd>
+                <dt class="col-sm-3">Phường/Xã</dt>
+                <dd class="col-sm-9" th:text="${formYTe.phuongXa}"></dd>
+                <dt class="col-sm-3">Địa chỉ</dt>
+                <dd class="col-sm-9" th:text="${formYTe.diaChi}"></dd>
+                <dt class="col-sm-3">Điện thoại</dt>
+                <dd class="col-sm-9" th:text="${formYTe.dienThoai}"></dd>
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9" th:text="${formYTe.email}"></dd>
+                <dt class="col-sm-3">Triệu chứng</dt>
+                <dd class="col-sm-9">
+                    <ul>
+                        <li th:if="${formYTe.trieuChung.sot}">Sốt</li>
+                        <li th:if="${formYTe.trieuChung.ho}">Ho</li>
+                        <li th:if="${formYTe.trieuChung.khoTho}">Khó thở</li>
+                        <li th:if="${formYTe.trieuChung.dauHong}">Đau họng</li>
+                        <li th:if="${formYTe.trieuChung.non}">Nôn/Buồn nôn</li>
+                        <li th:if="${formYTe.trieuChung.xuatHuyetNgoaiDa}">Xuất huyết ngoài da</li>
+                        <li th:if="${formYTe.trieuChung.noiBanNgoaiDa}">Nổi ban ngoài da</li>
+                    </ul>
+                </dd>
+                <dt class="col-sm-3">Lịch sử tiếp xúc</dt>
+                <dd class="col-sm-9">
+                    <ul>
+                        <li th:if="${formYTe.lichSuTiepXuc.tiepXucVoiDongVat}">Tiếp xúc với động vật</li>
+                        <li th:if="${formYTe.lichSuTiepXuc.tiepXucVoiNguoiBenh}">Tiếp xúc với người bệnh</li>
+                    </ul>
+                </dd>
+            </dl>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <a href="/formyte" class="btn btn-primary">Quay lại danh sách</a>
+    </div>
+</body>
+</html>
